@@ -289,7 +289,7 @@ class MisCiudadesLista extends StatelessWidget {
                               ),
                             ),
                             Text(
-                              'País: ${city.id}',
+                              'País: ${city.country}',
                               style: textTheme.bodyMedium,
                             ),
                             Text(

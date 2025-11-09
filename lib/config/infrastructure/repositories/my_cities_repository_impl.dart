@@ -17,7 +17,7 @@ class MyCitiesRepositoryImpl extends MyCitiesRepository {
   }
 
   @override
-  Future<void> saveCity(City city) {
+  Future<City> saveCity(City city) {
     return datasource.saveCity(city);
   }
   

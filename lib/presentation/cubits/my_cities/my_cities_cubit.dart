@@ -10,14 +10,19 @@ class MyCitiesCubit extends Cubit<MyCitiesState> {
   MyCitiesCubit(this.repository) : super(MyCitiesState());
 
   Future<void> saveCity(City city) async {
-    final alreadyExists = state.myCities.any((c) => c.name == city.name && c.country == city.country && c.state == city.state) ;
+    final alreadyExists = state.myCities.any(
+      (c) =>
+          c.name == city.name &&
+          c.country == city.country &&
+          c.state == city.state,
+    );
 
     if (alreadyExists) {
       print('La ciudad ${city.name} ya existe en la lista.');
       return;
     }
-    await repository.saveCity(city);
-    final updatedList = List<City>.from(state.myCities)..add(city);
+    final savedCity = await repository.saveCity(city);
+    final updatedList = List<City>.from(state.myCities)..add(savedCity);
     emit(state.copyWith(myCities: updatedList));
   }
 

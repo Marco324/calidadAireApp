@@ -44,17 +44,20 @@ class DriftDatasource extends MyCitiesDatasource {
   }
 
   @override
-  Future<void> saveCity(City city) async {
-    await database
+  Future<City> saveCity(City city) async {
+    final id = await database
         .into(database.myCities)
         .insert(
           MyCitiesCompanion.insert(
             cityName: city.name,
             lat: city.lat,
-            lon: city.lon, 
-            country: city.country, 
+            lon: city.lon,
+            country: city.country,
             state: city.state,
           ),
         );
+
+    // Devuelve una copia de City con el id asignado
+    return city.copyWith(id: id);
   }
 }

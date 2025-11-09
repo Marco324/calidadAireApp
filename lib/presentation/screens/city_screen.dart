@@ -5,6 +5,7 @@ import 'package:samuelon/config/domain/entities/air_quality.dart';
 import 'package:samuelon/config/domain/entities/city.dart';
 import 'package:samuelon/config/helpers/aqi_transform.dart';
 import 'package:samuelon/presentation/cubits/airQuality/air_quality_cubit.dart';
+import 'package:samuelon/presentation/cubits/my_cities/my_cities_cubit.dart';
 import 'package:samuelon/presentation/widgets/widgets.dart';
 
 class CityScreen extends StatefulWidget {
@@ -31,12 +32,21 @@ class _CityScreenState extends State<CityScreen> {
         title: Text(widget.city.name),
         actions: [
           widget.city.id != null
-              ? IconButton(onPressed: () async {
-                await Future.delayed(const Duration(milliseconds: 300));
-                if (!context.mounted) return;
-                
-                context.pop();
-              }, icon: Icon(Icons.star, color: Colors.yellow, size: 32,))
+              ? IconButton(
+                  onPressed: () async {
+                    // Eliminar ciudad usando el Cubit
+                    await context.read<MyCitiesCubit>().deleteCity(
+                      widget.city.id!,
+                    );
+
+                    // Esperar un poco y volver atrás
+                    await Future.delayed(const Duration(milliseconds: 300));
+                    if (!context.mounted) return;
+                    await context.read<MyCitiesCubit>().loadCities();
+                    context.pop();
+                  },
+                  icon: Icon(Icons.star, color: Colors.yellow, size: 32),
+                )
               : SizedBox(),
         ],
       ),
