@@ -16,4 +16,15 @@ class CityCubit extends Cubit<CityState> {
 
     return city;
   }
+
+  void updateCityName(String value) async {
+    emit(state.copyWith(cityName: value));
+  }
+
+  Future <List<City>> getCities(String cityName) async {
+    final cities = await repository.getSearchCities(cityName);
+    emit(state.copyWith(cities: cities));
+
+    return cities;
+  }
 }

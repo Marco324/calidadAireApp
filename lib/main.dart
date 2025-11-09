@@ -4,8 +4,10 @@ import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:go_router/go_router.dart';
 import 'package:samuelon/config/infrastructure/datasources/air_quality_ow_datasource.dart';
 import 'package:samuelon/config/infrastructure/datasources/city_geocordingow_datasource.dart';
+import 'package:samuelon/config/infrastructure/datasources/drift_datasource.dart';
 import 'package:samuelon/config/infrastructure/repositories/air_quality_repository_impl.dart';
 import 'package:samuelon/config/infrastructure/repositories/city_repository_impl.dart';
+import 'package:samuelon/config/infrastructure/repositories/my_cities_repository_impl.dart';
 import 'package:samuelon/config/router/app_router.dart';
 import 'package:samuelon/config/theme/app_theme.dart';
 import 'package:samuelon/presentation/cubits/blocs.dart';
@@ -19,6 +21,9 @@ void main() async {
   final isFirstTime = prefs.getBool('isFirstTime') ?? true;
 
   final router = createAppRouter(isFirstTime);
+
+  final datasource = DriftDatasource();
+  final myCitiesRepository = MyCitiesRepositoryImpl(datasource);
 
   final datasourceCity = CityGeocordingowDatasource();
   final repositoryCity = CityRepositoryImpl(datasourceCity);
@@ -37,6 +42,9 @@ void main() async {
       ),
       BlocProvider(
         create: (context) => AirQualityCubit(repositoryQuality),
+      ),
+      BlocProvider(
+        create: (context) => MyCitiesCubit(myCitiesRepository)..loadCities(),
       ),
     ],
     child: MainApp(router: router),

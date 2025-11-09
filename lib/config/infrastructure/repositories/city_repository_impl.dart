@@ -13,4 +13,9 @@ class CityRepositoryImpl extends CityRepository {
     return cityDatasource.getCity(position);
   }
   
+  @override
+  Future<List<City>> getSearchCities(String cityName) {
+    return cityDatasource.getSearchCities(cityName);
+  }
+  
 }

@@ -15,18 +15,42 @@ class CityGeocordingowDatasource extends CityDatasource {
     ),
   );
 
-
   @override
   Future<City> getCity(Position position) async {
-    final response = await dio.get('/reverse', queryParameters: {
-      'lat' : position.latitude,
-      'lon' : position.longitude,
-      'limit' : 1
-    });
+    final response = await dio.get(
+      '/reverse',
+      queryParameters: {
+        'lat': position.latitude,
+        'lon': position.longitude,
+        'limit': 1,
+      },
+    );
 
     final geoCodingResponse = GeoCodingResponse.fromJson(response.data[0]);
 
     final City city = CityMapper.geoCodingToEntity(geoCodingResponse);
     return city;
+  }
+
+  @override
+  Future<List<City>> getSearchCities(String cityName) async {
+    if (cityName == '') return [];
+
+    final response = await dio.get(
+      '/direct',
+      queryParameters: {'q': cityName, 'limit': 5},
+    );
+
+    final List<dynamic> data = response.data;
+
+    final List<GeoCodingResponse> geoCodingResponses = data
+        .map((json) => GeoCodingResponse.fromJson(json))
+        .toList();
+
+    final List<City> cities = geoCodingResponses
+        .map((geo) => CityMapper.geoCodingToEntity(geo))
+        .toList();
+
+    return cities;
   }
 }

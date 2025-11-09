@@ -3,4 +3,6 @@ import 'package:samuelon/config/domain/entities/city.dart';
 
 abstract class AirQualityDatasource {
   Future <AirQuality> getAirQualityByName(City city);
+
+  
 }

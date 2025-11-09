@@ -18,7 +18,7 @@ class GeoCodingResponse {
         lat: json["lat"]?.toDouble(),
         lon: json["lon"]?.toDouble(),
         country: json["country"],
-        state: json["state"] ?? '',
+        state: json["state"] ?? 'No identificado',
     );
 
     Map<String, dynamic> toJson() => {
